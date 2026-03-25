@@ -1,0 +1,33 @@
+name: Material Alchemist CI
+
+# Le robot s'active à chaque fois qu'on pousse du code sur la branche 'main'
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Le robot télécharge votre code
+    - uses: actions/checkout@v4
+    
+    # 2. Il installe Python 3.12 (la version que vous avez utilisée !)
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+        
+    # 3. Il installe vos bibliothèques depuis le requirements.txt
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        
+    # 4. Il lance votre script de test unitaire
+    - name: Test with pytest / python
+      run: |
+        python test_alchemist.py
