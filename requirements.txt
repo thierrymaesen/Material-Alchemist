@@ -1,0 +1,8 @@
+streamlit
+mp-api
+pandas
+matplotlib
+seaborn
+py3Dmol
+fpdf2
+openai

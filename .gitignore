@@ -1,0 +1,14 @@
+# Environnement virtuel
+venv/
+env/
+__pycache__/
+
+# Fichiers générés
+*.csv
+*.pdf
+*.json
+*.png
+Plans_3D_Magiques/
+
+# Fichiers système
+.DS_Store
